@@ -481,7 +481,13 @@ HomardDriver::HomardDriver(const std::string siter, const std::string siterp1):
   dir += "/bin/salome";
   MESSAGE("dir ="<<dir);
   // L'executable HOMARD
+#if defined(__APPLE__)
+  // bin/salome/homard is the HOMARD stubs package on macOS (case-insensitive
+  // file system): the executable is installed as homard.exe
+  std::string executable = "homard.exe";
+#else
   std::string executable = "homard";
+#endif
   MESSAGE("executable ="<<executable);
   // Memorisation du nom complet de l'executable HOMARD
   _HOMARD_Exec = dir + "/" + executable ;
