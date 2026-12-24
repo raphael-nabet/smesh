@@ -1781,10 +1781,12 @@ void SMESHGUI_ClippingDlg::ClickOnApply()
   if (myViewWindow) {
     SUIT_OverrideCursor wc;
 
+    // focusWidget() can be null, e.g. on macOS when all input fields are disabled
     QWidget *aCurrWid = this->focusWidget();
-    aCurrWid->clearFocus();
-    aCurrWid->setFocus();
-
+    if (aCurrWid){
+      aCurrWid->clearFocus(); // remove focus: commits pending text, if any
+      aCurrWid->setFocus();   // give focus back to the same widget
+    }
     SMESHGUI_ClippingPlaneInfoMap& aClippingPlaneInfoMap = mySMESHGUI->getClippingPlaneInfoMap();
     SMESHGUI_ClippingPlaneInfoList& aClippingPlaneInfoList = aClippingPlaneInfoMap[ myViewWindow->getViewManager() ];
 
